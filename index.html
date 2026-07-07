@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTTP Header Analyzer & CSP Builder Studio</title>
+  <meta name="description" content="An advanced client-side CSP (Content Security Policy) Builder and HTTP Header Analyzer. Audits header directives and checks safety.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Background Glows -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            <path d="M12 15v3"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>CSP Studio</h1>
+          <span class="version-badge">v1.0.0</span>
+        </div>
+      </div>
+      <p class="subtitle">Interactively build Content Security Policy headers, select source directive configurations, audit security risk grades, and copy output codes.</p>
+      
+      <div class="header-actions">
+        <a href="https://github.com/bruh74392-collab/csp-security-studio" target="_blank" class="github-btn" id="github-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12C2 16.42 4.87 20.17 8.84 21.5C9.34 21.58 9.5 21.27 9.5 21.02C9.5 20.77 9.49 19.92 9.49 19.06C7 19.5 6.35 18.5 6.15 17.94C6.04 17.66 5.56 16.78 5.14 16.54C4.8 16.36 4.3 15.9 5.13 15.89C5.91 15.88 6.47 16.61 6.65 16.9C7.54 18.4 8.97 17.97 9.54 17.71C9.63 17.07 9.89 16.64 10.17 16.39C7.97 16.14 5.67 15.29 5.67 11.5C5.67 10.42 6.06 9.53 6.69 8.84C6.59 8.59 6.25 7.57 6.79 6.21C6.79 6.21 7.62 5.95 9.5 7.22C10.29 7 11.12 6.89 11.95 6.89C12.78 6.89 13.61 7 14.4 7.22C16.28 5.94 17.11 6.21 17.11 6.21C17.65 7.57 17.31 8.59 17.21 8.84C17.84 9.53 18.23 10.41 18.23 11.5C18.23 15.3 15.92 16.14 13.72 16.39C14.08 16.7 14.39 17.31 14.39 18.25C14.39 19.6 14.38 20.68 14.38 21.02C14.38 21.27 14.54 21.59 15.05 21.5C19.01 20.17 22 16.42 22 12C22 6.477 17.52 2 12 2Z"/>
+          </svg>
+          Star on GitHub
+        </a>
+      </div>
+    </header>
+
+    <!-- Workspace Split -->
+    <main class="app-workspace">
+      <!-- Left Panel: CSP Directives checklist -->
+      <section class="workspace-panel panel-left">
+        <div class="panel-header">
+          <h2>1. CSP Directives Configuration</h2>
+        </div>
+
+        <!-- Scrollable directives list area -->
+        <div class="directives-viewport">
+          <!-- Default Source -->
+          <div class="directive-card">
+            <h3>default-src</h3>
+            <p class="directive-desc">Fallback for other source directives when undefined.</p>
+            <div class="presets-row">
+              <label class="preset-label"><input type="checkbox" class="csp-preset" data-dir="default-src" value="'self'" checked> 'self'</label>
+              <label class="preset-label"><input type="checkbox" class="csp-preset" data-dir="default-src" value="'none'"> 'none'</label>
+            </div>
+            <input type="text" class="csp-custom-input" data-dir="default-src" placeholder="Add custom sources (space separated)...">
+          </div>
+
+          <!-- Script Source -->
+          <div class="directive-card">
+            <h3>script-src</h3>
+            <p class="directive-desc">Defines valid sources for JavaScript blocks.</p>
+            <div class="presets-row">
+              <label class="preset-label"><input type="checkbox" class="csp-preset" data-dir="script-src" value="'self'" checked> 'self'</label>
+              <label class="preset-label"><input type="checkbox" class="csp-preset" data-dir="script-src" value="'unsafe-inline'"> 'unsafe-inline'</label>
+              <label class="preset-label"><input type="checkbox" class="csp-preset" data-dir="script-src" value="'unsafe-eval'"> 'unsafe-eval'</label>
+            </div>
+            <input type="text" class="csp-custom-input" data-dir="script-src" placeholder="e.g. https://apis.google.com">
+          </div>
+
+          <!-- Style Source -->
+          <div class="directive-card">
+            <h3>style-src</h3>
+            <p class="directive-desc">Defines valid sources for stylesheets.</p>
+            <div class="presets-row">
+              <label class="preset-label"><input type="checkbox" class="csp-preset" data-dir="style-src" value="'self'" checked> 'self'</label>
+              <label class="preset-label"><input type="checkbox" class="csp-preset" data-dir="style-src" value="'unsafe-inline'"> 'unsafe-inline'</label>
+            </div>
+            <input type="text" class="csp-custom-input" data-dir="style-src" placeholder="e.g. https://fonts.googleapis.com">
+          </div>
+
+          <!-- Connect Source -->
+          <div class="directive-card">
+            <h3>connect-src</h3>
+            <p class="directive-desc">Restricts URLs loaded using script APIs (Fetch, XHR, WebSocket).</p>
+            <div class="presets-row">
+              <label class="preset-label"><input type="checkbox" class="csp-preset" data-dir="connect-src" value="'self'" checked> 'self'</label>
+              <label class="preset-label"><input type="checkbox" class="csp-preset" data-dir="connect-src" value="*"> wildcard (*)</label>
+            </div>
+            <input type="text" class="csp-custom-input" data-dir="connect-src" placeholder="e.g. https://api.collab.io">
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: CSP compiled string & Audit logs -->
+      <section class="workspace-panel panel-right">
+        <!-- Part A: Security Audit grade -->
+        <div class="config-section">
+          <h2>2. Policy Security Audit</h2>
+          <div class="audit-status-wrapper" id="audit-status">
+            <span class="status-icon">🛡️</span>
+            <span class="status-msg">Audit running...</span>
+          </div>
+          <div class="audit-details-list" id="audit-details">
+            <!-- Warnings listed by JS -->
+          </div>
+        </div>
+
+        <!-- Part B: Raw header code block -->
+        <div class="config-section">
+          <div class="section-title-row">
+            <h2>3. Content-Security-Policy Header</h2>
+            <button class="btn-link" id="btn-copy">Copy Header Value</button>
+          </div>
+          <div class="code-box-wrapper">
+            <pre><code id="code-output">Content-Security-Policy: default-src 'self';</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Made with ❤️ for GitHub Star Farming. Runs completely client-side in your browser.</p>
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="copy-toast">CSP Header copied!</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
